@@ -1,0 +1,76 @@
+<Window x:Class="StockGainCal.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Stock gain — USD to CAD"
+        Height="420"
+        Width="640"
+        MinHeight="360"
+        MinWidth="520">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Input spreadsheet (first worksheet must contain the required column headers)"
+                   TextWrapping="Wrap"
+                   Foreground="#333" />
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="InputPathBox"
+                     IsReadOnly="True"
+                     VerticalContentAlignment="Center"
+                     Height="28"
+                     Padding="6,0" />
+            <Button x:Name="BrowseButton"
+                    Grid.Column="2"
+                    Padding="16,6"
+                    MinWidth="96"
+                    Click="BrowseButton_OnClick"
+                    Content="Browse…" />
+        </Grid>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal">
+            <Button x:Name="GenerateButton"
+                    Padding="20,8"
+                    MinWidth="140"
+                    Click="GenerateButton_OnClick"
+                    Content="Generate CAD file"
+                    IsEnabled="False" />
+            <ProgressBar x:Name="BusyBar"
+                         Width="160"
+                         Height="22"
+                         Margin="16,0,0,0"
+                         IsIndeterminate="True"
+                         Visibility="Collapsed"
+                         VerticalAlignment="Center" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="6"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <TextBlock x:Name="StatusBlock"
+                       TextWrapping="Wrap"
+                       FontSize="13"
+                       Foreground="#222" />
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="8"
+                   TextWrapping="Wrap"
+                   Foreground="#666"
+                   FontSize="12"
+                   Text="Output: trades_with_CAD.xlsx in the same folder as the input (overwrites if it exists). Rates: Bank of Canada Valet API, series FXUSDCAD (CAD per 1 USD)." />
+    </Grid>
+</Window>
